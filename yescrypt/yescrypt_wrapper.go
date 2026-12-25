@@ -17,6 +17,9 @@ import (
 	"errors"
 )
 
+// maxSaltSize is the maximum size of the decoded salt in the reference implementation.
+const maxSaltSize = 64
+
 // Hash computes yescrypt hash encoding given the password and existing yescrypt
 // setting or full hash encoding. The salt and other parameters are decoded
 // from setting.  Currently supports (only a little more than) the subset of
@@ -46,6 +49,10 @@ func Hash(password, setting []byte) ([]byte, error) {
 	salt := Decode64(setting[7:saltEnd])
 	if salt == nil {
 		return nil, errors.New("yescrypt: bad salt encoding")
+	}
+
+	if len(salt) > maxSaltSize {
+		return nil, errors.New("yescrypt: salt is too long")
 	}
 
 	key, err := Key(password, salt, 1<<Nlog2, r, 1, 32)
