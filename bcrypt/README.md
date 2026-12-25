@@ -1,3 +1,3 @@
 ## Status
 
-Source: https://github.com/golang/crypto/tree/bc7d1d1eb54b3530da4f5ec31625c95d7df40231/bcrypt
+Source: https://github.com/golang/crypto/tree/9dbbcf002b5cbae3b65a93e406438711bef52e53/bcrypt

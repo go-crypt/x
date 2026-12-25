@@ -1,3 +1,3 @@
 ## Status
 
-Source: https://github.com/golang/crypto/tree/b8ffc16e10063067bac0e15c6d7f7995937503ce/blake2b
+Source: https://github.com/golang/crypto/tree/97bf78725562ce22e18036873215f2203b3e0e1e/blake2b
