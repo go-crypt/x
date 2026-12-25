@@ -24,6 +24,10 @@ import (
 
 const maxInt = int(^uint(0) >> 1)
 
+// maxMemory is the maximum size of the N * r table in bytes. This is below the 48 bit address space which the Go runtime
+// can allocate from on most 64-bit platforms, as exceeding it is a panic.
+const maxMemory = min(uint64(maxInt), 1<<47)
+
 // blockCopy copies n numbers from src into dst.
 func blockCopy(dst, src []uint64, n int) {
 	copy(dst, src[:n])
@@ -289,8 +293,17 @@ func deriveKey(password, salt []byte, N, r, p, keyLen int) ([]byte, error) {
 		return nil, errors.New("yescrypt: p must be 1")
 	}
 
+	if keyLen < 0 {
+		return nil, errors.New("yescrypt: keyLen must be >= 0")
+	}
+
 	if uint64(r)*uint64(p) >= 1<<30 || r > maxInt/128/p || r > maxInt/256 || N > maxInt/128/r {
-		return nil, errors.New("(ye)scrypt: parameters are too large")
+		return nil, errors.New("yescrypt: parameters are too large")
+	}
+
+	// The indexes into the table are 32-bit.
+	if uint64(N) > 1<<32 || 128*uint64(N)*uint64(r) > maxMemory {
+		return nil, errors.New("yescrypt: parameters are too large")
 	}
 
 	ppassword := &password
