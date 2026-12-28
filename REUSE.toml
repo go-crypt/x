@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 The go-crypt Authors
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+version = 1
+
+SPDX-PackageName = "go-crypt/x"
+SPDX-PackageSupplier = "The go-crypt Authors"
+SPDX-PackageDownloadLocation = "https://github.com/go-crypt/x"
+
+# The files which are copied from golang.org/x/crypto and github.com/openwall/yescrypt-go keep their own notices, and
+# have no SPDX header, so that they are easy to compare with those projects. The notices of their authors are read from
+# the files, and what is here is added to them.
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+
+[[annotations]]
+path = [".github/assets/**", ".renovaterc", "**/README.md", "go.sum"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2022 The go-crypt Authors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Copied, with at most their import path or build constraint changed.
+[[annotations]]
+path = [
+	"argon2/_asm/blamka_amd64.go",
+	"argon2/blake2b.go",
+	"argon2/blamka_amd64.go",
+	"argon2/blamka_ref.go",
+	"blake2b/_asm/standard/blake2b_amd64_asm.go",
+	"blake2b/blake2bAVX2_amd64.go",
+	"blake2b/blake2bAVX2_amd64.s",
+	"blake2b/blake2b_ref.go",
+	"blake2b/blake2b_test.go",
+	"blake2b/go125.go",
+	"blake2b/register.go",
+	"blowfish/block.go",
+	"blowfish/blowfish_test.go",
+	"pbkdf2/pbkdf2_test.go",
+	"scrypt/*.go",
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Generated, without a notice. The year is that of the LICENSE of golang.org/x/crypto.
+[[annotations]]
+path = ["argon2/blamka_amd64.s", "blake2b/blake2b_amd64.s"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2009 The Go Authors. All rights reserved."
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# The modules of the generators, which are copied and then changed.
+[[annotations]]
+path = ["argon2/_asm/go.*", "blake2b/_asm/standard/go.*"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2009 The Go Authors. All rights reserved.", "2024 The go-crypt Authors"]
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Copied and then changed.
+[[annotations]]
+path = [
+	"argon2/argon2.go",
+	"argon2/argon2_test.go",
+	"argon2/blamka_generic.go",
+	"bcrypt/base64.go",
+	"bcrypt/bcrypt.go",
+	"bcrypt/bcrypt_test.go",
+	"blake2b/blake2b.go",
+	"blake2b/blake2b_generic.go",
+	"blake2b/blake2x.go",
+	"blowfish/cipher.go",
+	"blowfish/const.go",
+	"pbkdf2/pbkdf2.go",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2022 The go-crypt Authors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Copied and then changed. The notice in yescrypt_wrapper.go offers the original of that file under 0BSD as well.
+[[annotations]]
+path = ["yescrypt/yescrypt.go", "yescrypt/yescrypt_test.go", "yescrypt/yescrypt_wrapper.go"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025 The go-crypt Authors"
+SPDX-License-Identifier = "BSD-3-Clause"

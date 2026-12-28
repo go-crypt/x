@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 The go-crypt Authors
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+[default]
+locale = "en-us"
+extend-ignore-re = [
+    # reuse annotate flag
+    "--skip-unrecognised",
+    # shell shebang pattern
+    "\\(ba\\|da\\|a\\|k\\|z\\)\\?sh",
+]
+
+# A name which bcrypt has upstream.
+[default.extend-identifiers]
+maxCryptedHashSize = "maxCryptedHashSize"
+
+[files]
+ignore-hidden = false
+extend-exclude = [
+    ".git/",
+    ".claude/",
+    "graphify-out/",
+    "specs/",
+    "test/fixtures/",
+    "go.sum",
+    # Test vectors, which have parts of words in hashes and passwords.
+    "blake2b/blake2b_test.go",
+    "pbkdf2/pbkdf2_test.go",
+    "yescrypt/yescrypt_test.go",
+]

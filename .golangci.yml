@@ -1,0 +1,164 @@
+# SPDX-FileCopyrightText: 2026 The go-crypt Authors
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+---
+version: "2"
+linters:
+  enable:
+    - asciicheck
+    - forbidigo
+    - goconst
+    - gocritic
+    - gocyclo
+    - godoclint
+    - godot
+    - gosec
+    - misspell
+    - nolintlint
+    - prealloc
+    - revive
+    - unconvert
+    - unparam
+    - whitespace
+    - wsl_v5
+  settings:
+    forbidigo:
+      forbid:
+        - pattern: ^print.*$
+          msg: Do not commit print statements.
+        - pattern: ^fmt\.Print.*$
+          pkg: ^fmt$
+          msg: Do not commit print statements.
+      analyze-types: true
+    goconst:
+      min-len: 2
+      min-occurrences: 2
+      ignore-tests: true
+    gocyclo:
+      min-complexity: 15
+    godoclint:
+      enable:
+        - no-unused-link
+        - require-doc
+        - require-pkg-doc
+        - require-stdlib-doclink
+    godot:
+      scope: all
+      exclude:
+        - '^\s*SPDX-'
+    revive:
+      confidence: 0.8
+  exclusions:
+    generated: lax
+    rules:
+      - linters:
+          - godoclint
+        path: _test\.go$
+      # Test fixtures carry example credentials and write raw responses by design.
+      - linters:
+          - gosec
+        path: _test\.go$
+      # Repeating a string is clearer than a constant in the table of a test, and in an example.
+      - linters:
+          - goconst
+        path: (_test\.go$|^examples/)
+      # The files which are copied from golang.org/x/crypto and yescrypt-go keep the style of those projects, so that
+      # they are easy to compare. This includes the constants and errors, which are in files of their own here.
+      - linters:
+          - gocritic
+          - gocyclo
+          - godoclint
+          - godot
+          - unconvert
+          - whitespace
+          - wsl_v5
+        path: ^(argon2|bcrypt|blake2b|blowfish|pbkdf2|scrypt)/
+      - linters:
+          - gocritic
+          - gocyclo
+          - godoclint
+          - godot
+          - whitespace
+          - wsl_v5
+        path: ^yescrypt/yescrypt(_test|_wrapper)?\.go$
+      # The algorithms work on the low bits of integers, and index arrays with a fixed size. The parameters which are
+      # converted are those of the upstream API.
+      - linters:
+          - gosec
+        path: ^(argon2|bcrypt|blake2b|blowfish|crypt|scrypt|yescrypt)/
+        text: (G115|G602)
+      # The formats are defined with MD5 and SHA-1.
+      - linters:
+          - gosec
+        path: ^crypt/
+        text: (G401|G501|G505)
+      # The algorithm of bcrypt is made of Blowfish, which is deprecated for encryption.
+      - linters:
+          - staticcheck
+        path: ^bcrypt/
+        text: (SA1019.*blowfish|S1019)
+      # Upstream does not use these on every platform, or at all. A hash never returns an error from Write.
+      - linters:
+          - unused
+        path: ^(argon2|blake2b|yescrypt)/
+        text: (processBlockGeneric|appendUint32|consumeUint32|fromHex|sink) is unused
+      - linters:
+          - errcheck
+        path: ^(blake2b/blake2(x|b_test)|bcrypt/bcrypt_test)\.go$
+      - linters:
+          - unparam
+        path: ^argon2/argon2_test\.go$
+      - path: (.+)\.go$
+        text: Error return value of .((os\.)?std(out|err)\..*|.*Close|.*Flush). is not checked
+      - path: (.+)\.go$
+        text: Error return value of .(os\.Remove(All)?|.*printf?|os\.(Un)?Setenv). is not checked
+      - path: (.+)\.go$
+        text: func name will be used as test\.Test.* by other packages, and that stutters; consider calling this
+      - path: (.+)\.go$
+        text: (possible misuse of unsafe.Pointer|should have signature)
+      - path: (.+)\.go$
+        text: ineffective break statement. Did you mean to break out of the outer loop
+      - path: (.+)\.go$
+        text: Use of unsafe calls should be audited
+      - path: (.+)\.go$
+        text: Subprocess launch(ed with variable|ing should be audited)
+      - path: (.+)\.go$
+        text: (G104|G307)
+      - path: (.+)\.go$
+        text: (Expect directory permissions to be 0750 or less|Expect file permissions to be 0600 or less)
+      - path: (.+)\.go$
+        text: Potential file inclusion via variable
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+      - node_modules
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - goimports
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/go-crypt)
+        - localmodule
+    goimports:
+      local-prefixes:
+        - github.com/go-crypt/x
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+      - node_modules
+      # The imports of the assembly generators have the order of upstream.
+      - _asm/
+...

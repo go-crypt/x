@@ -1,13 +1,8 @@
+// SPDX-FileCopyrightText: 2022 The go-crypt Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 package base64
-
-import (
-	"encoding/base64"
-)
-
-var AdaptedEncoding = base64.NewEncoding(encodeAdapted)
-
-// BcryptEncoding is the Bcrypt Base64 Alternative encoding.
-var BcryptEncoding = base64.NewEncoding(bcryptB64Alphabet)
 
 // EncodeCrypt implements the linux crypt lib's B64 encoding.
 func EncodeCrypt(src []byte) (dst []byte) {

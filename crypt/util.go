@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2022 The go-crypt Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 package crypt
 
 import (
@@ -46,6 +50,7 @@ func repeat(input []byte, length int) []byte {
 	for i := 0; i < j; i += unit {
 		copy(seq[i:length], input)
 	}
+
 	if j < length {
 		copy(seq[j:length], input[0:length-j])
 	}

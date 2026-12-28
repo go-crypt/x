@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2022 The go-crypt Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 package crypt
 
 import (
@@ -10,7 +14,7 @@ import (
 	"strconv"
 )
 
-// KeySHACrypt calculates the shacrypt SHA256/SHA512 key given an appropriate hash.Hash, password, salt, and number of rounds.
+// KeySHACrypt calculates the shacrypt SHA256/SHA512 key given an appropriate [hash.Hash], password, salt, and number of rounds.
 func KeySHACrypt(hashFunc func() hash.Hash, password, salt []byte, rounds int) []byte {
 	// Step 1.
 	digest := hashFunc()
@@ -51,7 +55,7 @@ func KeySHACrypt(hashFunc func() hash.Hash, password, salt []byte, rounds int) [
 	digestB.Reset()
 	digestB = nil
 
-	// Step 9 and 10:
+	// Step 9 and 10.
 	digest.Write(repeat(sumB, length))
 
 	// Step 11.
@@ -64,7 +68,6 @@ func KeySHACrypt(hashFunc func() hash.Hash, password, salt []byte, rounds int) [
 	}
 
 	clean(sumB)
-	sumB = nil
 
 	// Step 12.
 	sumA := digest.Sum(nil)
@@ -81,7 +84,6 @@ func KeySHACrypt(hashFunc func() hash.Hash, password, salt []byte, rounds int) [
 
 	// Step 16.
 	seqP := repeat(sumDP, length)
-	sumDP = nil
 
 	// Step 17-18.
 	for i := 0; i < 16+int(sumA[0]); i++ {
@@ -133,8 +135,6 @@ func KeySHACrypt(hashFunc func() hash.Hash, password, salt []byte, rounds int) [
 
 	digest.Reset()
 	digest = nil
-
-	seqP, seqS = nil, nil
 
 	switch size {
 	case sha256.Size:
@@ -252,7 +252,7 @@ func KeyMD5CryptSun(password, salt []byte, rounds uint32) []byte {
 
 	sumA := digest.Sum(nil)
 
-	iterations := uint32(rounds + 4096)
+	iterations := rounds + 4096
 
 	bit := func(off uint32) uint32 {
 		off %= 128

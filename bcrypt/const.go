@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2011 The Go Authors. All rights reserved.
+// SPDX-FileCopyrightText: 2022 The go-crypt Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 package bcrypt
 
 const (
