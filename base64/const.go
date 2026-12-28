@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2022 The go-crypt Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 package base64
 
 const (

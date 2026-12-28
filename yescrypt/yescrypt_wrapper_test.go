@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2025 The go-crypt Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 package yescrypt
 
 import (

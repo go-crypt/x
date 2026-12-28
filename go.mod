@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2022 The go-crypt Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 module github.com/go-crypt/x
 
 go 1.26.0
