@@ -57,7 +57,6 @@ func TestDecodeSetting(t *testing.T) {
 			} else {
 				assert.EqualError(t, err, tc.err)
 			}
-
 		})
 	}
 }

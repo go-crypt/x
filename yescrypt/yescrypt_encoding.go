@@ -39,6 +39,7 @@ func atoi64(c byte) int {
 	return 64
 }
 
+// Encode64 encodes src with the base64 encoding of crypt(3).
 func Encode64(src []byte) []byte {
 	dst := make([]byte, 0, (len(src)*8+5)/6)
 
@@ -59,6 +60,7 @@ func Encode64(src []byte) []byte {
 	return dst
 }
 
+// Decode64 decodes src from the base64 encoding of crypt(3). It returns nil if src is not valid.
 func Decode64(src []byte) []byte {
 	dst := make([]byte, 0, len(src)*3/4)
 
@@ -70,11 +72,12 @@ func Decode64(src []byte) []byte {
 			if c > 63 {
 				return nil
 			}
+
 			i++
 			value |= uint32(c) << bits
 		}
 
-		if bits < 12 { // Must have at least one full byte
+		if bits < 12 { // Must have at least one full byte.
 			return nil
 		}
 
@@ -83,10 +86,11 @@ func Decode64(src []byte) []byte {
 			value >>= 8
 		}
 
-		if value != 0 { // May have 2 or 4 bits left, which must be 0
+		if value != 0 { // May have 2 or 4 bits left, which must be 0.
 			return nil
 		}
 	}
+
 	return dst
 }
 
